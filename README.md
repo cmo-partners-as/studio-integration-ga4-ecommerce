@@ -80,3 +80,7 @@ Deploy this folder as a Node project. Set `GA4_MEASUREMENT_ID`, `GA4_API_SECRET`
 ## License
 
 MIT, CMO Partners AS.
+
+## Credit
+
+Built by CMO Partners. **Used in:** [Badstueshop](https://badstueshop.no/).
