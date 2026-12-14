@@ -1,0 +1,55 @@
+{
+  "name": "GA4 ecommerce tracking demo",
+  "description": "Google Analytics 4 for a web shop: gtag with consent mode, view_item, add_to_cart, begin_checkout, purchase, and a server-side Measurement Protocol purchase.",
+  "runtime": "node",
+  "startup": "npm start",
+  "database": false,
+  "mail": false,
+  "category": "Websites and forms",
+  "env": [
+    {
+      "name": "GA4_MEASUREMENT_ID",
+      "description": "Your GA4 Measurement ID (G-...). Google Analytics > Admin > Data streams > your web stream.",
+      "secret": false
+    },
+    {
+      "name": "GA4_API_SECRET",
+      "description": "Measurement Protocol API secret. Google Analytics > Admin > Data streams > your stream > Measurement Protocol API secrets.",
+      "secret": true
+    },
+    {
+      "name": "GA4_CURRENCY",
+      "description": "Optional. Currency of your prices, for example NOK or EUR. Default USD.",
+      "secret": false
+    },
+    {
+      "name": "GA4_DEBUG",
+      "description": "Optional. 1 sends purchases to Google's validation endpoint (records nothing and explains problems).",
+      "secret": false
+    }
+  ],
+  "asks": [
+    "Add the GA4 ecommerce events to our shop's cart and checkout code",
+    "Check with GA4_DEBUG that the purchase event is valid",
+    "Make our product ids match the Merchant Center feed"
+  ],
+  "seo": {
+    "audience_problem": "For owners of small web shops who want to see in Google Analytics which products are viewed, added to cart and bought. It shows the four ecommerce events in plain JavaScript, with consent mode, and a server-side purchase that still counts when the visitor's browser blocks tracking.",
+    "use_cases": [
+      "Track views, add to cart, checkout starts and purchases in GA4",
+      "Send the purchase from your server after the payment is confirmed",
+      "Keep product ids the same in GA4 and Google Merchant Center"
+    ],
+    "search_phrases": [
+      "ga4 ecommerce events",
+      "ga4 purchase event measurement protocol",
+      "gtag add_to_cart example",
+      "ga4 consent mode example"
+    ],
+    "after_deploy": [
+      "Open the project's address and press the buttons; accept analytics in the banner.",
+      "In Google Analytics open Reports > Realtime and check the events.",
+      "Set GA4_DEBUG to 1 first if the server purchase does not show up."
+    ]
+  }
+}

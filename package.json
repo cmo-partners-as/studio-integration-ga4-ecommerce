@@ -1,0 +1,12 @@
+{
+  "name": "ga4-ecommerce-example",
+  "version": "1.0.0",
+  "description": "GA4 for a web shop: gtag with consent mode, ecommerce events, and a server-side Measurement Protocol purchase",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --env-file=.env server.mjs"
+  }
+}

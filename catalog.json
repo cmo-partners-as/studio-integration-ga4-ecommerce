@@ -1,0 +1,10 @@
+{
+  "slug": "ga4-ecommerce",
+  "name": "GA4 ecommerce tracking",
+  "category": "google",
+  "summary": "gtag with consent mode, view_item, add_to_cart, begin_checkout, purchase, plus a server-side Measurement Protocol purchase.",
+  "usedIn": ["Badstueshop"],
+  "language": "JavaScript (Node 22)",
+  "needs": ["GA4_MEASUREMENT_ID", "GA4_API_SECRET", "GA4_CURRENCY"],
+  "deployable": true
+}

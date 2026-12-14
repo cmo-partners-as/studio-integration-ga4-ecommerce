@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GA4 ecommerce demo</title>
+  <style>
+    body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px}
+    .p{border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center}
+    button{padding:8px 14px;border:0;border-radius:6px;background:#222;color:#fff;cursor:pointer}
+    #consent{position:fixed;left:0;right:0;bottom:0;background:#f4f4f4;padding:14px;text-align:center;display:none}
+    pre{background:#f4f4f4;padding:10px;overflow:auto}
+  </style>
+  <script src="/config.js"></script>
+  <script src="/ga4.js"></script>
+</head>
+<body>
+  <h1>Demo shop</h1>
+  <div id="list"></div>
+  <p><button id="checkout">Checkout (begin_checkout)</button> <button id="buy">Pay (purchase)</button></p>
+  <pre id="log">Events appear here.</pre>
+
+  <div id="consent">
+    We use analytics to count visits and sales.
+    <button onclick="answer(true)">Allow</button> <button onclick="answer(false)">No thanks</button>
+  </div>
+
+<script>
+  // These ids are the same as g:id in the Merchant Center feed example.
+  var PRODUCTS = [
+    { id: 'SKU-001', name: 'Wool hat', price: 29.0 },
+    { id: 'SKU-002', name: 'Linen towel', price: 19.0 },
+  ];
+  var cart = [];
+  var log = function (t) { document.getElementById('log').textContent += '\n' + t; };
+
+  // Built with textContent, not innerHTML: product names from a database or feed can contain < and >.
+  PRODUCTS.forEach(function (p, i) {
+    var row = document.createElement('div'); row.className = 'p';
+    var label = document.createElement('span'); label.textContent = p.name + ' - ' + p.price;
+    var btn = document.createElement('button'); btn.setAttribute('data-i', String(i)); btn.textContent = 'Add to cart';
+    row.appendChild(label); row.appendChild(btn);
+    document.getElementById('list').appendChild(row);
+  });
+  shopTrack.viewItem(PRODUCTS[0]);                                   // view_item
+  log('view_item ' + PRODUCTS[0].id);
+
+  document.getElementById('list').addEventListener('click', function (e) {
+    var i = e.target.getAttribute('data-i'); if (i === null) return;
+    var p = PRODUCTS[i];
+    var line = cart.filter(function (c) { return c.id === p.id; })[0];
+    if (line) line.qty++; else cart.push(Object.assign({ qty: 1 }, p));
+    shopTrack.addToCart(p, 1);                                       // add_to_cart
+    log('add_to_cart ' + p.id);
+  });
+  document.getElementById('checkout').onclick = function () { shopTrack.beginCheckout(cart); log('begin_checkout'); };
+
+  document.getElementById('buy').onclick = async function () {
+    var orderId = 'ORDER-' + Date.now();
+    shopTrack.purchase(orderId, cart);                               // purchase in the browser
+    // Server-side copy of the same purchase. In a real shop the server does this after the payment provider confirms.
+    var r = await fetch('/api/purchase', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ orderId: orderId, clientId: await ga4ClientId(), cart: cart }),
+    }).then(function (x) { return x.json(); });
+    log('purchase ' + orderId + ' server: ' + JSON.stringify(r));
+    cart = [];
+  };
+
+  var box = document.getElementById('consent');
+  if (!localStorage.getItem('consent_analytics')) box.style.display = 'block';
+  function answer(v) { ga4Consent(v); box.style.display = 'none'; }
+</script>
+</body>
+</html>
